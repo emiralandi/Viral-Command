@@ -1,0 +1,6 @@
+{
+  "name": "ViralCommand — AI Social Media Management & Architecture Suite",
+  "description": "Platform SaaS manajemen media sosial bertenaga AI setara ViralDashboard yang mencakup Publish, Engage (Unified Inbox & CRM), AI Creative Studio, Analyse, serta cetak biru arsitektur full-stack.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

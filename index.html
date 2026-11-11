@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function() {
+        // Prevent "Cannot set property fetch of #<Window> which has only a getter" when extensions wrap fetch
+        try {
+          var _origFetch = window.fetch;
+          Object.defineProperty(window, 'fetch', {
+            get: function() {
+              return _origFetch;
+            },
+            set: function(newFetch) {
+              _origFetch = newFetch;
+            },
+            configurable: true,
+            enumerable: true
+          });
+        } catch (_e) {
+          try {
+            var _cur = window.fetch;
+            Object.defineProperty(window, 'fetch', {
+              value: _cur,
+              writable: true,
+              configurable: true,
+              enumerable: true
+            });
+          } catch (_e2) {}
+        }
+
+        // Suppress unhandled errors originating from browser extensions
+        window.addEventListener('error', function(e) {
+          if (e && e.filename && (e.filename.indexOf('chrome-extension://') !== -1 || e.filename.indexOf('moz-extension://') !== -1)) {
+            if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+            if (e.preventDefault) e.preventDefault();
+            return true;
+          }
+        }, true);
+
+        window.addEventListener('unhandledrejection', function(e) {
+          if (e && e.reason && e.reason.stack && (e.reason.stack.indexOf('chrome-extension://') !== -1 || e.reason.stack.indexOf('moz-extension://') !== -1)) {
+            if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+            if (e.preventDefault) e.preventDefault();
+            return true;
+          }
+        }, true);
+      })();
+    </script>
+    <title>ViralCommand — AI Social Media Management & Architecture Suite</title>
+    <meta name="description" content="Platform SaaS manajemen media sosial bertenaga AI setara ViralDashboard yang mencakup Publish, Engage (Unified Inbox & CRM), AI Creative Studio, Analyse, serta cetak biru arsitektur full-stack." />
+    <meta property="og:title" content="ViralCommand — AI Social Media Management & Architecture Suite" />
+    <meta property="og:description" content="Platform SaaS manajemen media sosial bertenaga AI setara ViralDashboard yang mencakup Publish, Engage (Unified Inbox & CRM), AI Creative Studio, Analyse, serta cetak biru arsitektur full-stack." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-indigo-600 selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
